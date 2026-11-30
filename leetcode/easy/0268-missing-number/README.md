@@ -8,6 +8,8 @@ Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, ret
 
  
 
+Original
+Java
  **Example 1:** 
 
  **Input:**  nums = [3,0,1]
@@ -62,8 +64,8 @@ Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, ret
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 47.3 MB (beats 66.89%)  
-**Submitted:** 2026-08-16T11:54:50.457Z  
+**Memory:** 47 MB (beats 43.57%)  
+**Submitted:** 2026-11-30T13:50:25.121Z  
 
 ```java
 class Solution {
