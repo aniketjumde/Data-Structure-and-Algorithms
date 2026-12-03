@@ -63,24 +63,25 @@ Java
 ## Solution
 
 **Language:** Java  
-**Runtime:** 9 ms (beats 8.50%)  
-**Memory:** 47.5 MB (beats 15.00%)  
-**Submitted:** 2026-12-03T06:33:18.039Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 46.8 MB (beats 59.99%)  
+**Submitted:** 2026-12-03T06:33:35.327Z  
 
 ```java
 class Solution {
     public int missingNumber(int[] nums) 
     {
-        Arrays.sort(nums);
-        for(int i=0;i<nums.length;i++)
-        {
-            if(nums[i]!=i)
-            {
-                return i;
-            }
+         int n=nums.length;
+        
+        int sum_of_n=(n*(n+1))/2;
+        int sum = 0;
+        for (int num : nums) {
+            sum += num;
         }
+        
+        
 
-        return nums.length;
+        return sum_of_n-sum;
         
     }
 }
