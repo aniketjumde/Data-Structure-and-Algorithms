@@ -12,18 +12,18 @@
 public class Solution {
     public boolean hasCycle(ListNode head) {
 
-        ArrayList<ListNode> list=new ArrayList<>();
+        ListNode slow=head;
+        ListNode fast=head;
 
-        ListNode curr=head;
-
-        while(curr!=null)
+        while(fast!=null && fast.next!=null)
         {
-            if(list.contains(curr))
+            slow=slow.next;
+            fast=fast.next.next;
+
+            if(slow==fast)
             {
                 return true;
             }
-            list.add(curr);
-            curr=curr.next;
         }
 
         return false;
