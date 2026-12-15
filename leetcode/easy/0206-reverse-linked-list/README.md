@@ -47,8 +47,8 @@ Output: []
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 43.4 MB (beats 99.73%)  
-**Submitted:** 2026-10-14T07:03:46.225Z  
+**Memory:** 43.4 MB (beats 88.16%)  
+**Submitted:** 2026-12-15T05:33:18.046Z  
 
 ```java
 /**
@@ -62,22 +62,22 @@ Output: []
  * }
  */
 class Solution {
-    public ListNode reverseList(ListNode head) 
-    {
-        ListNode current=head;
+    public ListNode reverseList(ListNode head) {
+        
         ListNode prev=null;
+        ListNode curr=head;
 
-        while(current!=null)
+        while(curr!=null)
         {
-            ListNode next=current.next;
-            current.next=prev;
-            prev = current;
-            current = next;
+            ListNode next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=next;
 
         }
 
-        return prev;
-
+        head=prev;
+        return head;
     }
 }
 ```
