@@ -15,6 +15,8 @@ Return an integer array `answer` of size `n` where `answer[i] = |leftSum[i] - ri
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -45,42 +47,38 @@ The array answer is [|0 - 0|] = [0].
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 22.81%)  
-**Memory:** 46 MB (beats 97.98%)  
-**Submitted:** 2026-10-19T05:44:18.688Z  
+**Runtime:** 2 ms (beats 99.19%)  
+**Memory:** 46 MB (beats 67.33%)  
+**Submitted:** 2026-12-15T07:54:52.868Z  
 
 ```java
 class Solution {
-    public int[] leftRightDifference(int[] nums) 
-    {
-        int n=nums.length;
-        int leftSum[]=new int[n];
+    public int[] leftRightDifference(int[] nums) {
+        
+        int[] leftSum=new int[nums.length];
 
-        int sum=0;
-        for(int i=1;i<n;i++)
+        int[] rightSum=new int[nums.length];
+
+        leftSum[0]=0;
+        for(int i=1;i<nums.length;i++)
         {
-            sum+=nums[i-1];
-            leftSum[i]=sum;
+            leftSum[i]=leftSum[i-1]+nums[i-1];
         }
 
-        int rightSum[]=new int[n];
+        int n=nums.length;
+        rightSum[n-1]=0;
 
-        int rsum=0;
         for(int i=n-2;i>=0;i--)
         {
-            rsum+=nums[i+1];
-            rightSum[i]=rsum;
+            rightSum[i]=rightSum[i+1]+nums[i+1];
         }
-
-        int[] result=new int[n];
 
         for(int i=0;i<n;i++)
         {
-            result[i]=Math.abs(leftSum[i]-rightSum[i]);
+            nums[i]=Math.abs(leftSum[i]-rightSum[i]);
         }
 
-        return result;
-
+        return nums;
     }
 }
 ```
