@@ -54,9 +54,9 @@ Explanation: There is no cycle in the linked list.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 46.6 MB (beats 27.92%)  
-**Submitted:** 2026-12-03T06:45:11.124Z  
+**Runtime:** 437 ms (beats 8.99%)  
+**Memory:** 46.1 MB (beats 81.31%)  
+**Submitted:** 2026-12-15T05:19:59.135Z  
 
 ```java
 /**
@@ -72,22 +72,23 @@ Explanation: There is no cycle in the linked list.
  */
 public class Solution {
     public boolean hasCycle(ListNode head) {
-        
-        ListNode slow=head;
-        ListNode fast=head;
 
-        while(fast!=null && fast.next!=null)
+        ArrayList<ListNode> list=new ArrayList<>();
+
+        ListNode curr=head;
+
+        while(curr!=null)
         {
-            slow=slow.next;
-            fast=fast.next.next;
-
-            if(slow==fast)
+            if(list.contains(curr))
             {
                 return true;
             }
+            list.add(curr);
+            curr=curr.next;
         }
 
         return false;
+        
     }
 }
 ```
