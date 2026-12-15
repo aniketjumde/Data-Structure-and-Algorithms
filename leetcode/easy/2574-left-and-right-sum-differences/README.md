@@ -48,8 +48,8 @@ The array answer is [|0 - 0|] = [0].
 
 **Language:** Java  
 **Runtime:** 2 ms (beats 99.19%)  
-**Memory:** 46 MB (beats 67.33%)  
-**Submitted:** 2026-12-15T07:54:52.868Z  
+**Memory:** 45.7 MB (beats 94.68%)  
+**Submitted:** 2026-12-15T07:57:43.892Z  
 
 ```java
 class Solution {
