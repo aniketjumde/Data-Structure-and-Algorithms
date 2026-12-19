@@ -1,42 +1,34 @@
-class Solution 
-{
-    public static boolean isAlphaNumeric(char ch) {
-        if((ch>='0' && ch<='9') || (ch>='a' && ch<='z'))
+class Solution {
+    public boolean isPalindrome(String s) {
+        
+        int left=0;
+        int right=s.length()-1;
+
+        while(left<right)
         {
-            return true;
-        }
 
-        return false;
-    }
+               // Skip non-alphanumeric characters from left
+            while (left < right &&
+                   !Character.isLetterOrDigit(s.charAt(left))) {
+                left++;
+            }
 
-    public boolean isPalindrome(String s) 
-    {
-        int start=0;
-        int end=s.length()-1;
-        s = s.toLowerCase();
+            // Skip non-alphanumeric characters from right
+            while (left < right &&
+                   !Character.isLetterOrDigit(s.charAt(right))) {
+                right--;
+            }
 
-        while(start<end)
-        {
-           if(!isAlphaNumeric(s.charAt(start)))
-           {
-                start++;
-                continue;
-           }
+            char c1=Character.toLowerCase(s.charAt(left));
+            char c2=Character.toLowerCase(s.charAt(right));
 
-           if(!isAlphaNumeric(s.charAt(end)))
-           {
-                end--;
-                continue;
-           }
-
-           if(s.charAt(start)!=s.charAt(end))
-           {
+            if(c1!=c2)
+            {
                 return false;
-           }
+            }
 
-
-            start++;
-            end--;
+            left++;
+            right--;
         }
 
         return true;
