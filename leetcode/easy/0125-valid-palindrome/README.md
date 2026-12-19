@@ -4,12 +4,14 @@
 
 ## Problem
 
-A phrase is a  **palindrome**  if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
+A phrase is a **palindrome** if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
 
-Given a string `s`, return `true` *if it is a  **palindrome**, or* `false` *otherwise*.
+Given a string `s`, return `true` *if it is a **palindrome**, or* `false` *otherwise*.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -42,56 +44,48 @@ Since an empty string reads the same forward and backward, it is a palindrome.
 
  **Constraints:** 
 
-- 1 <= s.length <= 2 * 105
-- s consists only of printable ASCII characters.
+- `1 <= s.length <= 2 * 105`
+- `s` consists only of printable ASCII characters.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 99.31%)  
-**Memory:** 44.1 MB (beats 83.38%)  
-**Submitted:** 2026-08-29T06:09:49.852Z  
+**Runtime:** 3 ms (beats 93.67%)  
+**Memory:** 43.8 MB (beats 71.18%)  
+**Submitted:** 2026-12-19T13:05:02.563Z  
 
 ```java
-class Solution 
-{
-    public static boolean isAlphaNumeric(char ch) {
-        if((ch>='0' && ch<='9') || (ch>='a' && ch<='z'))
+class Solution {
+    public boolean isPalindrome(String s) {
+        
+        int left=0;
+        int right=s.length()-1;
+
+        while(left<right)
         {
-            return true;
-        }
 
-        return false;
-    }
+               // Skip non-alphanumeric characters from left
+            while (left < right &&
+                   !Character.isLetterOrDigit(s.charAt(left))) {
+                left++;
+            }
 
-    public boolean isPalindrome(String s) 
-    {
-        int start=0;
-        int end=s.length()-1;
-        s = s.toLowerCase();
+            // Skip non-alphanumeric characters from right
+            while (left < right &&
+                   !Character.isLetterOrDigit(s.charAt(right))) {
+                right--;
+            }
 
-        while(start<end)
-        {
-           if(!isAlphaNumeric(s.charAt(start)))
-           {
-                start++;
-                continue;
-           }
+            char c1=Character.toLowerCase(s.charAt(left));
+            char c2=Character.toLowerCase(s.charAt(right));
 
-           if(!isAlphaNumeric(s.charAt(end)))
-           {
-                end--;
-                continue;
-           }
-
-           if(s.charAt(start)!=s.charAt(end))
-           {
+            if(c1!=c2)
+            {
                 return false;
-           }
+            }
 
-
-            start++;
-            end--;
+            left++;
+            right--;
         }
 
         return true;
