@@ -6,9 +6,9 @@
 
 You are given an array `prices` where `prices[i]` is the price of a given stock on the `ith` day.
 
-You want to maximize your profit by choosing a  **single day**  to buy one stock and choosing a  **different day in the future**  to sell that stock.
+You want to maximize your profit by choosing a **single day** to buy one stock and choosing a **different day in the future** to sell that stock.
 
-Return  *the maximum profit you can achieve from this transaction*. If you cannot achieve any profit, return `0`.
+Return *the maximum profit you can achieve from this transaction*. If you cannot achieve any profit, return `0`.
 
  
 
@@ -37,33 +37,31 @@ Explanation: In this case, no transactions are done and the max profit = 0.
 
  **Constraints:** 
 
-- 1 <= prices.length <= 105
-- 0 <= prices[i] <= 104
+- `1 <= prices.length <= 105`
+- `0 <= prices[i] <= 104`
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 99.95%)  
-**Memory:** 94 MB (beats 47.57%)  
-**Submitted:** 2026-12-03T06:26:19.626Z  
+**Runtime:** 3 ms (beats 14.03%)  
+**Memory:** 94 MB (beats 29.41%)  
+**Submitted:** 2026-12-20T07:42:19.215Z  
 
 ```java
-class Solution 
-{
-    public int maxProfit(int[] prices) 
-    {
-        int buyPrice=Integer.MAX_VALUE;
-        int maxPrice=0;
-
-        for(int i=0;i<prices.length;i++)
+class Solution {
+    public int maxProfit(int[] prices) {
+        
+        int profit=0;
+        int minPrice=prices[0];
+        for(int i=1;i<prices.length;i++)
         {
-            buyPrice=Math.min(buyPrice,prices[i]);
-            int profit=prices[i]-buyPrice;
+            profit=Math.max(profit,prices[i]-minPrice);
 
-            maxPrice=Math.max(profit,maxPrice);
+            minPrice=Math.min(minPrice,prices[i]);
+
         }
 
-        return maxPrice;    
+        return profit;
     }
 }
 ```
