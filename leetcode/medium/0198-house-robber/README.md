@@ -42,9 +42,9 @@ Total amount you can rob = 2 + 9 + 1 = 12.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.9 MB  
-**Submitted:** 2026-12-20T07:06:39.940Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 42.4 MB (beats 32.03%)  
+**Submitted:** 2026-12-20T07:06:46.821Z  
 
 ```java
 class Solution {
@@ -63,7 +63,7 @@ class Solution {
         int prev2=0;
         int prev1=nums[0];
 
-        for(int i=0;i<nums.length;i++)
+        for(int i=1;i<nums.length;i++)
         {
             int pick=nums[i]+prev2;
             int skip=prev1;
