@@ -4,12 +4,14 @@
 
 ## Problem
 
-Given an array of integers `nums` and an integer `k`, return  *the total number of subarrays whose sum equals to*  `k`.
+Given an array of integers `nums` and an integer `k`, return *the total number of subarrays whose sum equals to* `k`.
 
-A subarray is a contiguous  **non-empty**  sequence of elements within an array.
+A subarray is a contiguous **non-empty** sequence of elements within an array.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -30,50 +32,39 @@ Output: 2
 
  **Constraints:** 
 
-- 1 <= nums.length <= 2 * 104
-- -1000 <= nums[i] <= 1000
-- -107 <= k <= 107
+- `1 <= nums.length <= 2 * 104`
+- `-1000 <= nums[i] <= 1000`
+- `-107 <= k <= 107`
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 21 ms (beats 97.15%)  
-**Memory:** 49.5 MB (beats 5.58%)  
-**Submitted:** 2026-08-22T09:43:33.108Z  
+**Runtime:** 24 ms (beats 89.17%)  
+**Memory:** 48.4 MB (beats 30.90%)  
+**Submitted:** 2026-12-23T13:11:23.053Z  
 
 ```java
 class Solution {
-    public int subarraySum(int[] arr, int k) 
-    {
-        int n=arr.length;
+    public int subarraySum(int[] nums, int k) {
+        
+       HashMap<Integer,Integer> map =new HashMap<>();
+
+        map.put(0, 1);
+        int sum=0;
         int count=0;
-        int[] ps=new int[n];
-        ps[0] = arr[0];
-        
-        for(int i=1;i<n;i++)
-        {
-           ps[i]=ps[i-1]+arr[i];
-        }
-
-        Map<Integer,Integer> freq=new HashMap<>();
-        for(int i=0;i<n;i++)
-        {
-            if(ps[i]==k)
+       for(int num:nums)
+       {
+            sum += num;
+            if(map.containsKey(sum-k))
             {
-                count++;
+                count+=map.get(sum-k);
             }
 
-            int val=ps[i]-k;
+            map.put(sum,map.getOrDefault(sum,0)+1);
+       }
 
-            if(freq.containsKey(val))
-            {
-                count+=freq.get(val);
-            }
 
-            freq.put(ps[i],freq.getOrDefault(ps[i],0)+1);
-        }
-        
-        return count;    
+       return count;
     }
 }
 ```
