@@ -1,34 +1,23 @@
 class Solution {
-    public int subarraySum(int[] arr, int k) 
-    {
-        int n=arr.length;
+    public int subarraySum(int[] nums, int k) {
+        
+       HashMap<Integer,Integer> map =new HashMap<>();
+
+        map.put(0, 1);
+        int sum=0;
         int count=0;
-        int[] ps=new int[n];
-        ps[0] = arr[0];
-        
-        for(int i=1;i<n;i++)
-        {
-           ps[i]=ps[i-1]+arr[i];
-        }
-
-        Map<Integer,Integer> freq=new HashMap<>();
-        for(int i=0;i<n;i++)
-        {
-            if(ps[i]==k)
+       for(int num:nums)
+       {
+            sum += num;
+            if(map.containsKey(sum-k))
             {
-                count++;
+                count+=map.get(sum-k);
             }
 
-            int val=ps[i]-k;
+            map.put(sum,map.getOrDefault(sum,0)+1);
+       }
 
-            if(freq.containsKey(val))
-            {
-                count+=freq.get(val);
-            }
 
-            freq.put(ps[i],freq.getOrDefault(ps[i],0)+1);
-        }
-        
-        return count;    
+       return count;
     }
 }
