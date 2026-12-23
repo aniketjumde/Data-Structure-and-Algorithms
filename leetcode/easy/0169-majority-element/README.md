@@ -4,12 +4,14 @@
 
 ## Problem
 
-Given an array `nums` of size `n`, return  *the majority element*.
+Given an array `nums` of size `n`, return *the majority element*.
 
 The majority element is the element that appears more than `⌊n / 2⌋` times. You may assume that the majority element always exists in the array.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -30,51 +32,41 @@ Output: 2
 
  **Constraints:** 
 
-- n == nums.length
-- 1 <= n <= 5 * 104
-- -109 <= nums[i] <= 109
+- `n == nums.length`
+- `1 <= n <= 5 * 104`
+- `-109 <= nums[i] <= 109`
 - The input is generated such that a majority element will exist in the array.
 
  
 
- **Follow-up:**  Could you solve the problem in linear time and in `O(1)` space?
+ **Follow-up:** Could you solve the problem in linear time and in `O(1)` space?
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 99.89%)  
-**Memory:** 55.9 MB (beats 18.31%)  
-**Submitted:** 2026-08-20T08:20:58.642Z  
+**Runtime:** 20 ms (beats 14.11%)  
+**Memory:** 55.3 MB (beats 80.70%)  
+**Submitted:** 2026-12-23T11:46:17.760Z  
 
 ```java
-class Solution 
-{
-    public int majorityElement(int[] nums) 
-    {
-        if(nums.length==1)
+class Solution {
+    public int majorityElement(int[] nums) {
+        
+        HashMap<Integer,Integer> map=new HashMap<>();
+
+        int n=nums.length;
+        for(int num:nums)
         {
-            return nums[0];
+            map.put(num,map.getOrDefault(num,0)+1);
+
+            if(map.get(num)>n/2)
+            {
+                return num;
+            }
         }
 
-       int freq=0;
-       int ans=0;
-       for(int i=0;i<nums.length;i++)
-       {
-            if(freq==0)
-            {
-                ans=nums[i];
-            }
-            if(ans==nums[i])
-            {
-                freq++;
-            }
-            else
-            {
-                freq--;
-            }
-       }
-        return ans;
-     }
+        return -1;   
+    }
 }
 ```
 
