@@ -4,24 +4,19 @@
 
 ## Problem
 
-Given an array  **arr[]**. Sort the array using bubble sort algorithm.
+Given an array **arr[]**. Sort the array using bubble sort algorithm.
 
-**Examples :
-**
+ **Examples :** 
 
 ```
 Input: arr[] = [4, 1, 3, 9, 7]
 Output: [1, 3, 4, 7, 9]
 Explanation: After Sorting the array in ascending order of their values is [1, 3, 4, 7, 9].
-```
-
-```
+``` ```
 Input: arr[] = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 Output: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 Explanation: Sort the array in ascending order of their values.
-```
-
-```
+``` ```
 Input: arr[] = [1, 2, 3, 4, 5]
 Output: [1, 2, 3, 4, 5]
 Explanation: An array that is already sorted should remain unchanged after applying bubble sort.
@@ -30,26 +25,24 @@ Explanation: An array that is already sorted should remain unchanged after apply
 ## Solution
 
 **Language:** Java  
-**Runtime:** N/A  
+**Runtime:** 0.45 s  
 **Memory:** N/A  
-**Submitted:** 2026-08-19T12:59:58.507Z  
+**Submitted:** 2026-12-23T10:44:25.470Z  
 
 ```java
 class Solution {
-    public void bubbleSort(int[] arr) 
-    {
+    public void bubbleSort(int[] arr) {
         // code here
         
-        int n=arr.length;
-        for(int i=n-1;i>=0;i--)
+        for(int i=0;i<arr.length;i++)
         {
-            for(int j=1;j<=i;j++)
+            for(int j=0;j<arr.length-1;j++)
             {
-                if(arr[j-1]>arr[j])
+                if(arr[j]>arr[j+1])
                 {
-                    int temp=arr[j];
-                    arr[j]=arr[j-1];
-                    arr[j-1]=temp;
+                    int temp=arr[j+1];
+                    arr[j+1]=arr[j];
+                    arr[j]=temp;
                 }
             }
         }
