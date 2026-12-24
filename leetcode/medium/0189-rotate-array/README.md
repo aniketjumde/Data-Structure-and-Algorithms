@@ -8,6 +8,8 @@ Given an integer array `nums`, rotate the array to the right by `k` steps, where
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -35,57 +37,54 @@ rotate 2 steps to the right: [3,99,-1,-100]
 
  **Constraints:** 
 
-- 1 <= nums.length <= 105
-- -231 <= nums[i] <= 231 - 1
-- 0 <= k <= 105
+- `1 <= nums.length <= 105`
+- `-231 <= nums[i] <= 231 - 1`
+- `0 <= k <= 105`
 
  
 
  **Follow up:** 
 
-- Try to come up with as many solutions as you can. There are at least three different ways to solve this problem.
-- Could you do it in-place with O(1) extra space?
+- Try to come up with as many solutions as you can. There are at least **three** different ways to solve this problem.
+- Could you do it in-place with `O(1)` extra space?
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 108 ms (beats 3.79%)  
-**Memory:** 274.2 MB (beats 5.04%)  
-**Submitted:** 2026-08-20T11:53:14.995Z  
+**Runtime:** 5 ms (beats 98.80%)  
+**Memory:** 268.2 MB (beats 60.44%)  
+**Submitted:** 2026-12-24T12:53:39.253Z  
 
 ```java
 class Solution {
-    public void rotate(int[] nums, int k) 
-    {
-
-
+    public void rotate(int[] nums, int k) {
+        
         int n=nums.length;
 
-        if (n <= 1) return;
+        k=k%n;
 
-        k = k % n;
-        if (k == 0) return;
+        if(k==0)
+        {
+            return;
+        }
 
-        reverse(nums,0,n-1);
-        reverse(nums,0,k-1);
-        reverse(nums,k,n-1);
-
-        System.out.println(Arrays.toString(nums));
-        
+        reverseArray(nums,0,n-1);
+        reverseArray(nums,0,k-1);
+        reverseArray(nums,k,n-1);
+    
     }
 
-    public static void reverse(int[] nums,int start,int end)
+    public static void reverseArray(int nums[],int left,int right)
     {
-        while(start<end)
+        while(left<right)
         {
-            int temp=nums[start];
-            nums[start]=nums[end];
-            nums[end]=temp;
+            int temp=nums[left];
+            nums[left]=nums[right];
+            nums[right]=temp;
 
-            start++;
-            end--;
+            left++;
+            right--;
         }
-        
     }
 }
 ```
