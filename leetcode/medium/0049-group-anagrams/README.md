@@ -45,9 +45,9 @@ Java
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.2 MB  
-**Submitted:** 2026-12-25T11:04:59.298Z  
+**Runtime:** 19 ms (beats 19.86%)  
+**Memory:** 50.4 MB (beats 11.24%)  
+**Submitted:** 2026-12-25T11:05:06.994Z  
 
 ```java
 class Solution {
@@ -66,13 +66,15 @@ class Solution {
 
             String key=Arrays.toString(freq);
 
-            if(!map.contains(key))
+            if(!map.containsKey(key))
             {
                 map.put(key,new ArrayList<>());
             }
 
             map.get(key).add(str);
         }
+
+        return new ArrayList<>(map.values());
     }
 }
 ```
