@@ -4,67 +4,75 @@
 
 ## Problem
 
-Given an array of strings `strs`, group the anagrams together. You can return the answer in  **any order**.
+Given an array of strings `strs`, group the anagrams together. You can return the answer in **any order**.
 
  
 
+Original
+Java
  **Example 1:** 
 
- **Input:**  strs = ["eat","tea","tan","ate","nat","bat"]
+ **Input:** strs = ["eat","tea","tan","ate","nat","bat"]
 
- **Output:**  [["bat"],["nat","tan"],["ate","eat","tea"]]
+ **Output:** [["bat"],["nat","tan"],["ate","eat","tea"]]
 
  **Explanation:** 
 
-- There is no string in strs that can be rearranged to form "bat".
-- The strings "nat" and "tan" are anagrams as they can be rearranged to form each other.
-- The strings "ate", "eat", and "tea" are anagrams as they can be rearranged to form each other.
+- There is no string in strs that can be rearranged to form `"bat"`.
+- The strings `"nat"` and `"tan"` are anagrams as they can be rearranged to form each other.
+- The strings `"ate"`, `"eat"`, and `"tea"` are anagrams as they can be rearranged to form each other.
 
  **Example 2:** 
 
- **Input:**  strs = [""]
+ **Input:** strs = [""]
 
- **Output:**  [[""]]
+ **Output:** [[""]]
 
  **Example 3:** 
 
- **Input:**  strs = ["a"]
+ **Input:** strs = ["a"]
 
- **Output:**  [["a"]]
+ **Output:** [["a"]]
 
  
 
  **Constraints:** 
 
-- 1 <= strs.length <= 104
-- 0 <= strs[i].length <= 100
-- strs[i] consists of lowercase English letters.
+- `1 <= strs.length <= 104`
+- `0 <= strs[i].length <= 100`
+- `strs[i]` consists of lowercase English letters.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 7 ms (beats 73.00%)  
-**Memory:** 49.6 MB (beats 72.30%)  
-**Submitted:** 2026-08-29T10:49:36.551Z  
+**Runtime:** 0 ms  
+**Memory:** 42.2 MB  
+**Submitted:** 2026-12-25T11:04:59.298Z  
 
 ```java
 class Solution {
-    public List<List<String>> groupAnagrams(String[] strs) 
-    {
+    public List<List<String>> groupAnagrams(String[] strs) {
+
         HashMap<String,List<String>> map=new HashMap<>();
 
-        for(String s:strs)
+        for(String str:strs)
         {
-            char[] chars=s.toCharArray();
+            int freq[]=new int[26];
 
-            Arrays.sort(chars);
+            for(int i=0;i<str.length();i++)
+            {
+                freq[str.charAt(i)-'a']++;
+            }
 
-            String key=new String(chars);
-            map.putIfAbsent(key,new ArrayList());
-            map.get(key).add(s);
+            String key=Arrays.toString(freq);
+
+            if(!map.contains(key))
+            {
+                map.put(key,new ArrayList<>());
+            }
+
+            map.get(key).add(str);
         }
-
-        return new ArrayList<>(map.values());    
     }
 }
 ```
