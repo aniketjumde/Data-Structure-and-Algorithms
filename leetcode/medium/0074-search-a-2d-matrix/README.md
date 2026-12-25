@@ -45,16 +45,16 @@ Output: false
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.5 MB  
-**Submitted:** 2026-12-25T13:38:55.839Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 43.4 MB (beats 55.38%)  
+**Submitted:** 2026-12-25T13:39:00.746Z  
 
 ```java
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
         
-        int n=matrix.length;
-        int m=matrix[0].length;
+        int m=matrix.length;
+        int n=matrix[0].length;
 
         int low=0;
         int high=m*n-1;
