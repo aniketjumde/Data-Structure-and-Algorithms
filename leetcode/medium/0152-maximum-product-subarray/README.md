@@ -44,9 +44,9 @@ Explanation: The result cannot be 2, because [-2,-1] is not a subarray.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.1 MB  
-**Submitted:** 2026-12-27T11:20:23.137Z  
+**Runtime:** 2 ms (beats 86.39%)  
+**Memory:** 46.6 MB (beats 67.17%)  
+**Submitted:** 2026-12-27T11:20:28.508Z  
 
 ```java
 class Solution {
@@ -57,18 +57,18 @@ class Solution {
         int maxProd=Integer.MIN_VALUE;
         for(int i=0;i<nums.length;i++)
         {
-            if(prefix<=0)
+            if(prefix==0)
             {
                 prefix=1;
             }
 
-            if(sufix<=0)
+            if(sufix==0)
             {
                 sufix=1;
             }
 
             prefix=prefix*nums[i];
-            sufix=sufix*nums[i];
+            sufix=sufix*nums[nums.length - i - 1];
 
             maxProd=Math.max(maxProd,Math.max(sufix,prefix));
 
