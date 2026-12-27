@@ -1,50 +1,34 @@
-/**
- * Definition for singly-linked list.
- * public class ListNode {
- *     int val;
- *     ListNode next;
- *     ListNode() {}
- *     ListNode(int val) { this.val = val; }
- *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
- * }
- */
+
 class Solution {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
 
-             LinkedList<ListNode> list = new LinkedList<>();
+        ListNode dummy = new ListNode(-1);
+        ListNode temp = dummy;
 
-        // Add all nodes from list1
-        while (list1 != null) {
-            list.add(list1);
-            list1 = list1.next;
+        ListNode t1 = list1;
+        ListNode t2 = list2;
+
+        while (t1 != null && t2 != null) {
+
+            if (t1.val <= t2.val) {
+                temp.next = t1;
+                t1 = t1.next;
+            }
+            else {
+                temp.next = t2;
+                t2 = t2.next;
+            }
+
+            temp = temp.next;
         }
 
-        // Add all nodes from list2
-        while (list2 != null) {
-            list.add(list2);
-            list2 = list2.next;
+        if (t1 == null) {
+            temp.next = t2;
+        }
+        else {
+            temp.next = t1;
         }
 
-        // Handle empty linked lists
-        if (list.isEmpty()) {
-            return null;
-        }
-
-        // Sort nodes according to their values
-        Collections.sort(list, Comparator.comparingInt(node -> node.val));
-
-        // Reconnect the original nodes
-        ListNode head = list.removeFirst();
-        ListNode tail = head;
-
-        while (!list.isEmpty()) {
-            tail.next = list.removeFirst();
-            tail = tail.next;
-        }
-
-        tail.next = null;
-
-        return head;
-     
+        return dummy.next;
     }
 }
